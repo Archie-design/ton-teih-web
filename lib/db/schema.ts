@@ -90,3 +90,18 @@ export const subscribers = pgTable("subscribers", {
   isActive: boolean("is_active").notNull().default(true),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// 轉換事件：只記錄聯繫意圖，不得加入個資或訪客識別碼
+export const conversionEvents = pgTable(
+  "conversion_events",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    name: text("name").notNull(),
+    path: text("path").notNull(),
+    machineId: uuid("machine_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("conversion_events_name_created_idx").on(table.name, table.createdAt.desc()),
+  ],
+);

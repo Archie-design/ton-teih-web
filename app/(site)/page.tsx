@@ -20,7 +20,8 @@ import {
 
 import Image from "next/image";
 import Link from "next/link";
-import { productData } from "@/lib/constants";
+import { productData, CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 import { useContactForm } from "@/lib/hooks/useContactForm";
 
 export default function App() {
@@ -413,9 +414,13 @@ export default function App() {
                   <p className="font-bold text-sm mb-1 uppercase tracking-widest text-slate-500">
                     直通專線
                   </p>
-                  <p className="text-slate-200 text-xl font-bold">
-                    0973-357-788
-                  </p>
+                  <a
+                    href={CONTACT_PHONE_HREF}
+                    onClick={() => trackEvent("phone_click")}
+                    className="text-slate-200 text-xl font-bold hover:text-red-500 transition-colors duration-200 cursor-pointer"
+                  >
+                    {CONTACT_PHONE}
+                  </a>
                 </div>
               </div>
               <div className="flex items-start">
@@ -424,7 +429,13 @@ export default function App() {
                   <p className="font-bold text-sm mb-1 uppercase tracking-widest text-slate-500">
                     電子郵件
                   </p>
-                  <p className="text-slate-200">h0973357788@gmail.com</p>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    onClick={() => trackEvent("email_click")}
+                    className="text-slate-200 break-all hover:text-red-500 transition-colors duration-200 cursor-pointer"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
                 </div>
               </div>
             </div>
@@ -463,13 +474,12 @@ export default function App() {
               </div>
               <div>
                 <label htmlFor="email" className="block text-xs font-black uppercase text-slate-500 mb-2 tracking-widest cursor-pointer">
-                  電子郵件
+                  電子郵件（選填）
                 </label>
                 <input
                   id="email"
                   name="email"
                   type="email"
-                  required
                   className="w-full px-5 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-600 outline-none transition-all duration-300"
                 />
               </div>

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db/neon";
 import { inquiries, sellerRequests } from "@/lib/db/schema";
 
-function escapeHtml(s: string): string {
+function escapeHtml(s = ""): string {
   return s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -16,7 +16,8 @@ async function sendNotification(subject: string, html: string) {
   const notifyEmail = process.env.NOTIFY_EMAIL;
   if (!apiKey || !notifyEmail) return; // 未設定時略過
 
-  await fetch("https://api.resend.com/emails", {
+  // 申請已寫入資料庫，寄信失敗只記錄、不影響訪客。錯誤紀錄不得包含信件內容（客戶個資）
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -25,7 +26,14 @@ async function sendNotification(subject: string, html: string) {
       subject,
       html,
     }),
-  }).catch((e) => console.warn("Email notification failed:", e));
+  }).catch((e) => {
+    console.error("Email notification failed:", e);
+    return null;
+  });
+  if (res && !res.ok) {
+    const detail = await res.text().catch(() => "");
+    console.error(`Email notification rejected: ${res.status} ${detail.slice(0, 500)}`);
+  }
 }
 
 // ─── 基本欄位驗證 ─────────────────────────────────────────────────────────────

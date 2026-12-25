@@ -1,6 +1,11 @@
 // LINE 聯絡資訊（待確認正確 ID 後更新）
 export const LINE_ID = "h0973357788";
 
+// 電話與 Email 聯絡資訊
+export const CONTACT_PHONE = "0973-357-788";
+export const CONTACT_PHONE_HREF = "tel:+886973357788";
+export const CONTACT_EMAIL = "h0973357788@gmail.com";
+
 // --- 十大產品數據定義 ---
 // ⚠️ 注意：圖片檔案建議使用「英文小寫」命名（如 tgd.png），避免雲端伺服器無法讀取中文路徑。
 export const productData = {

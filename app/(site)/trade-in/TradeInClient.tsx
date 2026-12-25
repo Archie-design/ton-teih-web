@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { Send } from "lucide-react";
+import { CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 
 interface FormStatus {
   type: "" | "success" | "error";
@@ -35,13 +37,13 @@ export default function TradeInClient() {
 
       setStatus({
         type: "success",
-        msg: "✅ 申請已成功送出！我們的業務將在 1-2 個工作天內與您聯繫。",
+        msg: "申請已成功送出！我們的業務將在 1-2 個工作天內與您聯繫。",
       });
       form.reset();
     } catch {
       setStatus({
         type: "error",
-        msg: "❌ 送出失敗，請稍後再試或直接致電 0973-357-788。",
+        msg: "送出失敗，請稍後再試或直接致電",
       });
     } finally {
       setIsSubmitting(false);
@@ -91,7 +93,7 @@ export default function TradeInClient() {
               </div>
               <div className="md:col-span-2">
                 <label className="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">
-                  電子郵件
+                  電子郵件（選填）
                 </label>
                 <input
                   name="email"
@@ -208,6 +210,18 @@ export default function TradeInClient() {
               }`}
             >
               {status.msg}
+              {status.type === "error" && (
+                <>
+                  {" "}
+                  <a
+                    href={CONTACT_PHONE_HREF}
+                    onClick={() => trackEvent("phone_click")}
+                    className="underline whitespace-nowrap hover:text-red-900 transition-colors duration-200 cursor-pointer"
+                  >
+                    {CONTACT_PHONE}
+                  </a>
+                </>
+              )}
             </div>
           )}
         </form>

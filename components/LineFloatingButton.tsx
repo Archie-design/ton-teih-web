@@ -2,6 +2,7 @@
 
 import { MessageCircle } from "lucide-react";
 import { LINE_ID } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 
 export default function LineFloatingButton() {
   return (
@@ -9,6 +10,7 @@ export default function LineFloatingButton() {
       href={`https://line.me/ti/p/~${LINE_ID}`}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackEvent("line_click")}
       aria-label="LINE 聯絡我們"
       className="fixed bottom-6 right-6 z-40 group flex items-center gap-2"
     >

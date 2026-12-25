@@ -2,9 +2,11 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { TradingItem } from "@/lib/types";
 import { CATEGORIES } from "@/lib/constants-ui";
 import { useContactForm } from "@/lib/hooks/useContactForm";
+import { trackEvent } from "@/lib/analytics";
 import {
     MapPin,
     CheckCircle,
@@ -127,6 +129,7 @@ export default function UsedEquipmentClientView({ initialMachines }: Props) {
     const openInquiryModal = (machine: TradingItem) => {
         setSelectedMachine(machine);
         setIsModalOpen(true);
+        trackEvent("inquiry_open", machine.id);
     };
 
     // 資料過濾與排序
@@ -203,7 +206,9 @@ export default function UsedEquipmentClientView({ initialMachines }: Props) {
                                 <div className="p-6 flex flex-col flex-1 relative z-10 bg-white">
                                     <div className="flex justify-between items-start mb-2">
                                         <h3 className="font-black text-slate-900 text-lg group-hover:text-red-600 transition-colors line-clamp-1">
-                                            {machine.name}
+                                            <Link href={`/used-equipment/${machine.id}`} className="cursor-pointer">
+                                                {machine.name}
+                                            </Link>
                                         </h3>
                                         <span className="text-sm font-black text-slate-400 whitespace-nowrap ml-2">
                                             {machine.year} 年
@@ -244,19 +249,27 @@ export default function UsedEquipmentClientView({ initialMachines }: Props) {
                                             通過油壓與電路穩定測試
                                         </div>
                                         {(machine.tradingStatus === "sold" || machine.tradingStatus === "已售出") ? (
-                                            <a
+                                            <Link
                                                 href={`/used-equipment/${machine.id}`}
                                                 className="w-full flex justify-center py-3.5 px-4 rounded-xl font-black text-xs uppercase tracking-widest bg-slate-200 text-slate-600 transition-all cursor-pointer hover:bg-slate-300"
                                             >
                                                 查看詳情
-                                            </a>
+                                            </Link>
                                         ) : (
-                                            <button
-                                                onClick={() => openInquiryModal(machine)}
-                                                className="w-full flex justify-center py-3.5 px-4 rounded-xl font-black text-xs uppercase tracking-widest bg-slate-900 text-white hover:bg-red-600 transition-all shadow-xl hover:shadow-red-600/30 active:scale-95 cursor-pointer"
-                                            >
-                                                詢問此設備
-                                            </button>
+                                            <div className="grid grid-cols-2 gap-3">
+                                                <Link
+                                                    href={`/used-equipment/${machine.id}`}
+                                                    className="flex justify-center py-3.5 px-2 rounded-xl font-black text-xs tracking-widest whitespace-nowrap bg-white text-slate-900 border border-slate-300 hover:border-slate-900 transition-all cursor-pointer"
+                                                >
+                                                    查看詳情
+                                                </Link>
+                                                <button
+                                                    onClick={() => openInquiryModal(machine)}
+                                                    className="flex justify-center py-3.5 px-2 rounded-xl font-black text-xs tracking-widest whitespace-nowrap bg-slate-900 text-white hover:bg-red-600 transition-all shadow-xl hover:shadow-red-600/30 active:scale-95 cursor-pointer"
+                                                >
+                                                    詢問此設備
+                                                </button>
+                                            </div>
                                         )}
                                     </div>
                                 </div>
@@ -415,13 +428,12 @@ export default function UsedEquipmentClientView({ initialMachines }: Props) {
                                 </div>
                                 <div>
                                     <label htmlFor="modal-email" className="block text-xs font-black uppercase text-slate-500 mb-2 tracking-widest cursor-pointer">
-                                        電子郵件
+                                        電子郵件（選填）
                                     </label>
                                     <input
                                         id="modal-email"
                                         name="email"
                                         type="email"
-                                        required
                                         className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-600 outline-none transition-all duration-300"
                                     />
                                 </div>

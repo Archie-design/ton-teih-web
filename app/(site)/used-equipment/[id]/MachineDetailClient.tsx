@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { TradingItem } from "@/lib/types";
 import { useContactForm } from "@/lib/hooks/useContactForm";
+import { trackEvent } from "@/lib/analytics";
 import { ShieldCheck, MapPin, CheckCircle } from "lucide-react";
 
 interface Props {
@@ -14,6 +15,10 @@ interface Props {
 export default function MachineDetailClient({ machine, isSold = false }: Props) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const openModal = () => {
+    setIsModalOpen(true);
+    trackEvent("inquiry_open", machine.id);
+  };
   const closeModal = () => setIsModalOpen(false);
   const { isSubmitting, submitStatus, handleSubmit } = useContactForm({
     onSuccess: closeModal,
@@ -161,7 +166,7 @@ export default function MachineDetailClient({ machine, isSold = false }: Props) 
                 </a>
               ) : (
                 <button
-                  onClick={() => setIsModalOpen(true)}
+                  onClick={openModal}
                   className="w-full sm:w-auto px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-black rounded-xl text-xs uppercase tracking-widest shadow-xl shadow-red-600/30 transition-all active:scale-95 cursor-pointer"
                 >
                   詢問此設備
@@ -250,12 +255,11 @@ export default function MachineDetailClient({ machine, isSold = false }: Props) 
                 </div>
                 <div>
                   <label className="block text-xs font-black uppercase text-slate-500 mb-2 tracking-widest">
-                    電子郵件
+                    電子郵件（選填）
                   </label>
                   <input
                     name="email"
                     type="email"
-                    required
                     className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-600 outline-none"
                   />
                 </div>

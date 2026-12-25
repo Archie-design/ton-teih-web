@@ -13,7 +13,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 /**
  * 全站 Metadata 設定
- * 加入 canonical 標籤能幫助 Google 確定標準網址，解決「重複頁面未編入索引」的問題
+ * canonical 使用相對路徑 "./"，Next.js 會依各頁路徑解析成該頁自己的網址；
+ * 若寫成 "/"，所有未覆寫的內頁都會被宣告為首頁的重複頁面而不被收錄
  */
 export const metadata: Metadata = {
   title: "東鐵工程有限公司 - TON TEIH | 專業橡矽膠成型設備專家",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     "東鐵工程提供全方位橡矽膠成型解決方案，包含 FIFO 先進先出射出機、臥式/立式射出機、真空熱壓成型機及自動化週邊設備。",
   metadataBase: new URL("https://www.tonteih.com"),
   alternates: {
-    canonical: "/",
+    canonical: "./",
   },
   verification: {
     google: "kp6O4EhbWhtR37eTZteEE71_3NtsXufLXOCeP3RM-Ls",
